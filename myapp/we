@@ -1,0 +1,9 @@
+# Ignore SSH keys
+.ssh/
+# Ignore swap files
+*.swp
+# Ignore docker system files
+.docker/
+# Ignore bash history
+.bash_history
+
