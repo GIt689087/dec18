@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apartment Front Desk</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        h2 {
+            margin-top: 0;
+        }
+        .result {
+            background: #e9ffe9;
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🏢 Apartment Front Desk System</h1>
+
+<!-- House Number Search -->
+<div class="box">
+    <h2>🔍 Find House / Flat Details</h2>
+    <input type="text" id="flatInput" placeholder="Enter Flat Number (e.g. A101)">
+    <button onclick="findFlat()">Search</button>
+    <div id="flatResult"></div>
+</div>
+
+<!-- New Comer Enquiry -->
+<div class="box">
+    <h2>🆕 New Comer Enquiry</h2>
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <input type="text" id="purpose" placeholder="Purpose of Visit">
+    <button onclick="addEnquiry()">Submit Enquiry</button>
+</div>
+
+<!-- Enquiry List -->
+<div class="box">
+    <h2>📋 Front Desk Enquiries</h2>
+    <ul id="enquiryList"></ul>
+</div>
+
+<script>
+    // Apartment data
+    const flats = {
+        "A101": { owner: "Ramesh", block: "A", floor: 1, phone: "9876543210" },
+        "A102": { owner: "Suresh", block: "A", floor: 1, phone: "9876501234" },
+        "B201": { owner: "Anita", block: "B", floor: 2, phone: "9123456789" }
+    };
+
+    function findFlat() {
+        const flatNo = document.getElementById("flatInput").value.toUpperCase();
+        const result = document.getElementById("flatResult");
+
+        if (flats[flatNo]) {
+            const f = flats[flatNo];
+            result.innerHTML = `
+                <div class="result">
+                    <b>Owner:</b> ${f.owner}<br>
+                    <b>Block:</b> ${f.block}<br>
+                    <b>Floor:</b> ${f.floor}<br>
+                    <b>Contact:</b> ${f.phone}
+                </div>
+            `;
+        } else {
+            result.innerHTML = "<p style='color:red;'>❌ Flat not found</p>";
+        }
+    }
+
+    function addEnquiry() {
+        const name = document.getElementById("name").value;
+        const phone = document.getElementById("phone").value;
+        const purpose = document.getElementById("purpose").value;
+
+        if (!name || !phone || !purpose) {
+            alert("Please fill all fields");
+            return;
+        }
+
+        const li = document.createElement("li");
+        li.innerHTML = `<b>${name}</b> (${phone}) - ${purpose}`;
+        document.getElementById("enquiryList").appendChild(li);
+
+        document.getElementById("name").value = "";
+        document.getElementById("phone").value = "";
+        document.getElementById("purpose").value = "";
+    }
+</script>
+
+</body>
+</html>
+
