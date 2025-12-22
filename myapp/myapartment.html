@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Apartment Front Desk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="p-4">
+
+<h1 class="mb-4">🏢 Apartment Front Desk</h1>
+
+<div class="mb-3">
+  <input type="text" id="flatSearch" class="form-control" placeholder="Enter Flat Number" onkeyup="searchFlat()">
+</div>
+
+<table class="table table-striped" id="flatsTable">
+  <thead>
+    <tr>
+      <th>Flat</th>
+      <th>Owner</th>
+      <th>Block</th>
+      <th>Floor</th>
+      <th>Contact</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+const flats = [];
+
+// Generate 300 flats dynamically
+const blocks = ["A","B","C","D"];
+for(let i=0;i<300;i++){
+  const block = blocks[Math.floor(Math.random()*blocks.length)];
+  const floor = Math.floor(Math.random()*10)+1;
+  const flat = block+(100+i+1);
+  flats.push({
+    flat: flat,
+    owner: "Owner"+(i+1),
+    block: block,
+    floor: floor,
+    phone: "9000000"+(100+i)
+  });
+}
+
+// Populate table
+const tbody = document.querySelector("#flatsTable tbody");
+function renderTable(data){
+  tbody.innerHTML = "";
+  data.forEach(f => {
+    const row = `<tr>
+      <td>${f.flat}</td>
+      <td>${f.owner}</td>
+      <td>${f.block}</td>
+      <td>${f.floor}</td>
+      <td>${f.phone}</td>
+    </tr>`;
+    tbody.innerHTML += row;
+  });
+}
+
+renderTable(flats);
+
+// Search function
+function searchFlat(){
+  const val = document.getElementById("flatSearch").value.toUpperCase();
+  const filtered = flats.filter(f => f.flat.includes(val));
+  renderTable(filtered);
+}
+</script>
+
+</body>
+</html>
+
